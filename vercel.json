@@ -3,6 +3,18 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "suede-scan-lemon.vercel.app" }],
+      "destination": "https://optimize.suedeai.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [{ "type": "host", "value": "suede-scan-lemon.vercel.app" }],
+      "destination": "https://optimize.suedeai.ai/:path",
+      "permanent": true
+    },
+    {
       "source": "/audit",
       "destination": "/",
       "permanent": true
