@@ -94,3 +94,23 @@ test('serves the shared IndexNow key at the site root, body exactly the key', as
   assert.match(server, new RegExp(`new URL\\('\\./${key}\\.txt', import\\.meta\\.url\\)`));
   assert.ok(server.includes(`['/${key}.txt', [INDEXNOW_KEY_TXT, 'text/plain; charset=utf-8']]`));
 });
+
+test('sends the project alias to optimize.suedeai.ai and keeps its API answering', async () => {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const alias = 'suede-scan-lemon.vercel.app';
+  const rules = config.redirects.filter((entry) => entry.has?.some((h) => h.type === 'host' && h.value === alias));
+  assert.deepEqual(rules, [
+    { source: '/', has: [{ type: 'host', value: alias }], destination: 'https://optimize.suedeai.ai/', permanent: true },
+    { source: '/:path((?!api/).*)', has: [{ type: 'host', value: alias }], destination: 'https://optimize.suedeai.ai/:path', permanent: true },
+  ]);
+  // The catch-all's own pattern: pages match, /api/* does not.
+  const pattern = new RegExp(`^/(${rules[1].source.slice('/:path('.length, -1)})$`);
+  for (const path of ['/method', '/checks/crawler-access', '/robots.txt', '/report/example.com']) {
+    assert.match(path, pattern, path);
+  }
+  for (const path of ['/api/scan', '/api/audit', '/api/operator-audit']) {
+    assert.doesNotMatch(path, pattern, path);
+  }
+  // optimize.suedeai.ai itself carries no host redirect.
+  assert.ok(!config.redirects.some((entry) => entry.has?.some((h) => h.value === 'optimize.suedeai.ai')));
+});
