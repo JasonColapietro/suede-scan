@@ -190,3 +190,18 @@ test('depth notes deep-link sibling articles, carry the Clutch claim and sit in 
     }
   }
 });
+
+// Where a note's prose names the Suede SEO practice in the Manifest sentence,
+// the name links the practice's own site (SEO spec WP1).
+test('notes link Suede SEO where the Manifest sentence names the practice', async () => {
+  const pages = await notePages();
+  const linked = {
+    'manifest-palm-beach-county-ai-deployment-ranking.html': 'On October 31, 2026, <a href="https://suedeai.agency/">Suede SEO</a> ranked #1',
+    'five-website-fixes-west-palm-beach-jupiter.html': 'and on October 31, 2026, <a href="https://suedeai.agency/">Suede SEO</a> ranked #1',
+  };
+  for (const [file, sentence] of Object.entries(linked)) {
+    const page = pages.find((p) => p.file === file);
+    assert.ok(page, `${file} is missing`);
+    assert.equal(page.html.split(sentence).length - 1, 1, `${file} should link Suede SEO in its Manifest sentence once`);
+  }
+});
