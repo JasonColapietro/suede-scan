@@ -4,24 +4,33 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "suede-scan-lemon.vercel.app" }],
-      "destination": "https://optimize.suedeai.ai/",
+      "destination": "https://suedeai.app/seo-audit?for=owner",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://suedeai.app/seo-audit?for=owner",
+      "permanent": true
+    },
+    {
+      "source": "/report/:path*",
+      "destination": "https://suedeai.app/seo-audit?for=owner",
+      "permanent": true
+    },
+    {
+      "source": "/audit",
+      "destination": "https://suedeai.app/seo-audit?for=owner",
+      "permanent": true
+    },
+    {
+      "source": "/audit/",
+      "destination": "https://suedeai.app/seo-audit?for=owner",
       "permanent": true
     },
     {
       "source": "/:path((?!api/).*)",
       "has": [{ "type": "host", "value": "suede-scan-lemon.vercel.app" }],
       "destination": "https://optimize.suedeai.ai/:path",
-      "permanent": true
-    },
-    {
-      "source": "/audit",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/audit/",
-      "destination": "/",
       "permanent": true
     },
     {
@@ -34,10 +43,6 @@
     {
       "source": "/ai-instructions",
       "destination": "/ai-instructions.html"
-    },
-    {
-      "source": "/report/:domain",
-      "destination": "/index.html"
     }
   ],
   "headers": [

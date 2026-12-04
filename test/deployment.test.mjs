@@ -2,25 +2,30 @@ import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-test('keeps the canonical audit intent on the root URL', async () => {
-  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-  const auditRedirect = config.redirects?.find((entry) => entry.source === '/audit');
-  const auditSlashRedirect = config.redirects?.find((entry) => entry.source === '/audit/');
+const STUDIO_AUDIT = 'https://suedeai.app/seo-audit?for=owner';
 
-  assert.deepEqual(auditRedirect, {
-    source: '/audit',
-    destination: '/',
-    permanent: true,
-  });
-  assert.deepEqual(auditSlashRedirect, {
-    source: '/audit/',
-    destination: '/',
-    permanent: true,
-  });
+test('sends the audit UI to the Studio free audit in one 308 and keeps the API and reference pages', async () => {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  for (const source of ['/', '/index.html', '/report/:path*', '/audit', '/audit/']) {
+    const rule = config.redirects.find((entry) => entry.source === source && !entry.has);
+    assert.deepEqual(rule, { source, destination: STUDIO_AUDIT, permanent: true }, source);
+  }
+  // Those and the old .html alias are the only host-wide redirects, so the API,
+  // the check reference, method, notes and privacy pages keep answering 200.
+  assert.deepEqual(
+    config.redirects.filter((entry) => !entry.has).map((entry) => entry.source),
+    ['/', '/index.html', '/report/:path*', '/audit', '/audit/', '/ai-instructions.html'],
+  );
+  assert.ok(!(config.rewrites ?? []).some((entry) => entry.destination === '/index.html'));
 
   const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
-  assert.match(sitemap, /<loc>https:\/\/optimize\.suedeai\.ai\/<\/loc>/);
-  assert.doesNotMatch(sitemap, /optimize\.suedeai\.ai\/audit/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/optimize\.suedeai\.ai\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /optimize\.suedeai\.ai\/(audit|report|index\.html)/);
+  assert.match(sitemap, /<loc>https:\/\/optimize\.suedeai\.ai\/checks<\/loc>/);
+
+  const server = await readFile(new URL('../server.mjs', import.meta.url), 'utf8');
+  assert.ok(server.includes(`const STUDIO_AUDIT_URL = '${STUDIO_AUDIT}';`));
+  assert.match(server, /res\.writeHead\(308, \{ location: STUDIO_AUDIT_URL/);
 });
 
 test('traces every public asset into the Vercel root function', async () => {
@@ -30,7 +35,7 @@ test('traces every public asset into the Vercel root function', async () => {
   assert.equal(pkg.scripts.dev, 'node server.mjs');
   await access(new URL('../server.mjs', import.meta.url));
 
-  for (const asset of ['index.html', 'styles.css', 'client.js', 'robots.txt', 'llms.txt', 'llms-full.txt', 'sitemap.xml']) {
+  for (const asset of ['styles.css', 'client.js', 'robots.txt', 'llms.txt', 'llms-full.txt', 'sitemap.xml']) {
     const body = await readFile(new URL(`../${asset}`, import.meta.url), 'utf8');
     assert.ok(body.length > 20, `${asset} should be a non-empty production asset`);
     assert.match(server, new RegExp(`new URL\\('\\./${asset.replace('.', '\\.')}\\', import\\.meta\\.url\\)`));
@@ -100,12 +105,11 @@ test('sends the project alias to optimize.suedeai.ai and keeps its API answering
   const alias = 'suede-scan-lemon.vercel.app';
   const rules = config.redirects.filter((entry) => entry.has?.some((h) => h.type === 'host' && h.value === alias));
   assert.deepEqual(rules, [
-    { source: '/', has: [{ type: 'host', value: alias }], destination: 'https://optimize.suedeai.ai/', permanent: true },
     { source: '/:path((?!api/).*)', has: [{ type: 'host', value: alias }], destination: 'https://optimize.suedeai.ai/:path', permanent: true },
   ]);
   // The catch-all's own pattern: pages match, /api/* does not.
-  const pattern = new RegExp(`^/(${rules[1].source.slice('/:path('.length, -1)})$`);
-  for (const path of ['/method', '/checks/crawler-access', '/robots.txt', '/report/example.com']) {
+  const pattern = new RegExp(`^/(${rules[0].source.slice('/:path('.length, -1)})$`);
+  for (const path of ['/method', '/checks/crawler-access', '/robots.txt']) {
     assert.match(path, pattern, path);
   }
   for (const path of ['/api/scan', '/api/audit', '/api/operator-audit']) {

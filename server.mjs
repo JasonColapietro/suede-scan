@@ -5,8 +5,9 @@ import { runTier } from './lib/engine.mjs';
 import { handleOperatorAudit, handleTier } from './lib/handler.mjs';
 
 const PORT = process.env.PORT || 3400;
-const [INDEX_HTML, STYLES_CSS, CLIENT_JS, THEME_TOGGLE_JS, ROBOTS_TXT, LLMS_TXT, LLMS_FULL_TXT, SITEMAP_XML, METHOD_HTML, PRIVACY_HTML, OG_IMAGE_PNG, LOGO_PNG, FAVICON_ICO, AI_INSTRUCTIONS_HTML, INDEXNOW_KEY_TXT] = await Promise.all([
-  readFile(new URL('./index.html', import.meta.url)),
+const STUDIO_AUDIT_URL = 'https://suedeai.app/seo-audit?for=owner';
+const STUDIO_AUDIT_PATHS = new Set(['/', '/index.html', '/audit', '/audit/']);
+const [STYLES_CSS, CLIENT_JS, THEME_TOGGLE_JS, ROBOTS_TXT, LLMS_TXT, LLMS_FULL_TXT, SITEMAP_XML, METHOD_HTML, PRIVACY_HTML, OG_IMAGE_PNG, LOGO_PNG, FAVICON_ICO, AI_INSTRUCTIONS_HTML, INDEXNOW_KEY_TXT] = await Promise.all([
   readFile(new URL('./styles.css', import.meta.url)),
   readFile(new URL('./client.js', import.meta.url)),
   readFile(new URL('./theme-toggle.js', import.meta.url)),
@@ -78,13 +79,11 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/operator-audit') return await handleOperatorAudit(req, res, runTier);
     const readableMethod = req.method === 'GET' || req.method === 'HEAD';
     const send = (body) => res.end(req.method === 'HEAD' ? undefined : body);
-    if (readableMethod && (url.pathname === '/audit' || url.pathname === '/audit/')) {
-      res.writeHead(308, { location: '/', 'cache-control': 'public, max-age=0, must-revalidate' });
+    // The audit UI moved to the Studio's free audit (owner tab). vercel.json
+    // carries the same 308s in production; the /api routes above stay live.
+    if (readableMethod && (STUDIO_AUDIT_PATHS.has(url.pathname) || url.pathname.startsWith('/report/'))) {
+      res.writeHead(308, { location: STUDIO_AUDIT_URL, 'cache-control': 'public, max-age=0, must-revalidate' });
       return res.end();
-    }
-    if (readableMethod && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname.startsWith('/report/'))) {
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
-      return send(INDEX_HTML);
     }
     if (readableMethod && STATIC_FILES.has(url.pathname)) {
       const [asset, contentType] = STATIC_FILES.get(url.pathname);
