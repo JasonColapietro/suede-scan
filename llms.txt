@@ -8,7 +8,9 @@ Suede was formerly known as Suede AI and Suede Labs.
 
 - Product: https://optimize.suedeai.ai/
 - Source: https://github.com/JasonColapietro/suede-scan
-- Implementation service: https://suedeai.ai/seo
+- Implementation service (Suede SEO): https://suedeai.agency/
+- Full-stack GEO (Suede GEO): https://suedeai.ai/geo
+- Suede Agent Studio and its free website audit: https://suedeai.app/ and https://suedeai.app/seo-audit
 - Suede: https://suedeai.ai/
 
 ## Method

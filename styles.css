@@ -1624,3 +1624,45 @@ body:has(#report:not([hidden])) .contact-fab { display: none; }
   .page-evidence { padding: 20px; }
   .measurement-steps { gap: 24px; }
 }
+
+/* ---- Fix guide and full-stack GEO bands (2026-12-04) ---------------------- */
+
+.fixes-band { padding-block: clamp(48px, 5vw, 72px); border-top: 1px solid var(--color-border); background: var(--color-surface); }
+.geo-band { padding-block: clamp(48px, 5vw, 72px); border-top: 1px solid var(--color-border); background: var(--color-bg); }
+.fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.fix-grid li { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-bg); }
+.fix-grid li > span { color: var(--color-accent); font: 600 .72rem/1 var(--font-data); }
+.fix-grid h3 { margin: 0; font-family: var(--font-utility); font-size: 1.08rem; line-height: 1.3; }
+.fix-grid p { margin: 0; color: var(--color-text-secondary); font-size: .92rem; }
+.fix-grid .text-link { margin-top: auto; font-size: .9rem; }
+.geo-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.geo-links li { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
+.geo-links a { color: var(--color-text-primary, inherit); font-weight: 600; text-underline-offset: 4px; }
+.geo-links a:hover { color: var(--color-accent); text-decoration: underline; }
+.geo-links span { color: var(--color-text-secondary); font-size: .9rem; }
+
+/* Tighter landing rhythm: the long bands left wide empty gaps at 1440px. */
+#landing-shell .signal-band,
+#landing-shell .method-band,
+#landing-shell .faq-band,
+#landing-shell .steps-band,
+#landing-shell .shift-band,
+#landing-shell .sample-band,
+#landing-shell .founder-band,
+#landing-shell .contact-band,
+#landing-shell .closing-band { padding-block: clamp(48px, 5vw, 72px); }
+#landing-shell .section-heading { margin-bottom: 28px; }
+#landing-shell .signal-list article { min-height: 104px; }
+#landing-shell .method-grid { gap: 56px; }
+
+@media (min-width: 1100px) {
+  .fix-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .geo-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .fix-grid,
+  .geo-links { grid-template-columns: 1fr; }
+  .fix-grid li { padding: 18px; }
+  #landing-shell .method-grid { gap: 24px; }
+}
