@@ -4,19 +4,12 @@ import test from 'node:test';
 
 test('keeps the canonical audit intent on the root URL', async () => {
   const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-  const auditRedirect = config.redirects?.find((entry) => entry.source === '/audit');
-  const auditSlashRedirect = config.redirects?.find((entry) => entry.source === '/audit/');
-
-  assert.deepEqual(auditRedirect, {
-    source: '/audit',
-    destination: '/',
-    permanent: true,
-  });
-  assert.deepEqual(auditSlashRedirect, {
-    source: '/audit/',
-    destination: '/',
-    permanent: true,
-  });
+  const optimize = config.redirects.filter((entry) => entry.has?.some((h) => h.type === 'host' && h.value === 'optimize.suedeai.ai'));
+  for (const source of ['/', '/audit', '/audit/']) {
+    const rule = optimize.find((entry) => entry.source === source);
+    assert.equal(rule?.destination, 'https://suedeai.agency/audit', source);
+    assert.equal(rule.statusCode, 301, source);
+  }
 
   const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
   assert.match(sitemap, /<loc>https:\/\/optimize\.suedeai\.ai\/<\/loc>/);
@@ -95,22 +88,67 @@ test('serves the shared IndexNow key at the site root, body exactly the key', as
   assert.ok(server.includes(`['/${key}.txt', [INDEXNOW_KEY_TXT, 'text/plain; charset=utf-8']]`));
 });
 
-test('sends the project alias to optimize.suedeai.ai and keeps its API answering', async () => {
+const A = 'https://suedeai.agency';
+const OLD_TO_NEW = [
+  ['/', '/audit'], ['/audit', '/audit'], ['/audit/', '/audit'],
+  ['/report/:domain', '/audit/report/:domain'],
+  ['/method', '/audit/method'], ['/checks', '/audit/checks'],
+  ['/checks/page-access', '/audit/checks/page-access'],
+  ['/checks/crawler-access', '/audit/checks/crawler-access'],
+  ['/checks/discovery-files', '/audit/checks/discovery-files'],
+  ['/checks/structured-data', '/audit/checks/structured-data'],
+  ['/checks/metadata', '/audit/checks/metadata'],
+  ['/checks/content-structure', '/audit/checks/content-structure'],
+  ['/checks/retrieval-chunks', '/audit/checks/retrieval-chunks'],
+  ['/notes', '/field-notes'],
+  ['/notes/what-an-ai-readiness-score-measures', '/field-notes/what-an-ai-readiness-score-measures'],
+  ['/notes/five-website-fixes-west-palm-beach-jupiter', '/field-notes/five-website-fixes-west-palm-beach-jupiter'],
+  ['/notes/manifest-palm-beach-county-ai-deployment-ranking', '/field-notes/manifest-palm-beach-county-ai-deployment-ranking'],
+  ['/notes/readiness-report-fixes-palm-beach-gardens-dental-law', '/field-notes/readiness-report-fixes-palm-beach-gardens-dental-law'],
+  ['/notes/structured-data-answer-engines-use-vs-ignore', '/field-notes/structured-data-answer-engines-use-vs-ignore'],
+  ['/privacy', '/audit/privacy'],
+  ['/ai-instructions', '/audit/ai-instructions'],
+  ['/ai-instructions.html', '/audit/ai-instructions'],
+  ['/llms.txt', '/llms.txt'], ['/llms-full.txt', '/llms.txt'], ['/sitemap.xml', '/sitemap.xml'],
+];
+
+test('301s every old optimize URL once to its agency page and keeps the API answering', async () => {
   const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-  const alias = 'suede-scan-lemon.vercel.app';
-  const rules = config.redirects.filter((entry) => entry.has?.some((h) => h.type === 'host' && h.value === alias));
-  assert.deepEqual(rules, [
-    { source: '/', has: [{ type: 'host', value: alias }], destination: 'https://optimize.suedeai.ai/', permanent: true },
-    { source: '/:path((?!api/).*)', has: [{ type: 'host', value: alias }], destination: 'https://optimize.suedeai.ai/:path', permanent: true },
-  ]);
-  // The catch-all's own pattern: pages match, /api/* does not.
-  const pattern = new RegExp(`^/(${rules[1].source.slice('/:path('.length, -1)})$`);
-  for (const path of ['/method', '/checks/crawler-access', '/robots.txt', '/report/example.com']) {
-    assert.match(path, pattern, path);
+  for (const host of ['optimize.suedeai.ai', 'suede-scan-lemon.vercel.app']) {
+    const rules = config.redirects.filter((entry) => entry.has?.some((h) => h.type === 'host' && h.value === host));
+    // Every rule is host-scoped, a real 301 (not 308), and lands on suedeai.agency.
+    for (const rule of rules) {
+      assert.deepEqual(rule.has, [{ type: 'host', value: host }]);
+      assert.equal(rule.statusCode, 301, rule.source);
+      assert.equal(rule.permanent, undefined, rule.source);
+      assert.ok(rule.destination.startsWith(`${A}/`), rule.source);
+      assert.ok(!rule.destination.includes('optimize.suedeai.ai'), rule.source);
+    }
+    // One decision per old URL, in map order, with the catch-all last.
+    assert.deepEqual(
+      rules.slice(0, -1).map((r) => [r.source, r.destination]),
+      OLD_TO_NEW.map(([from, to]) => [from, A + to]),
+      host,
+    );
+    const catchAll = rules.at(-1);
+    assert.equal(catchAll.destination, `${A}/audit`);
+    const pattern = new RegExp(`^/(${catchAll.source.slice('/:path('.length, -1)})$`);
+    for (const path of ['/old-page', '/checks/unknown', '/some/deep/path.html']) {
+      assert.match(path, pattern, path);
+    }
+    for (const path of ['/api/scan', '/api/audit', '/api/operator-audit', '/api', '/api/']) {
+      assert.doesNotMatch(path, pattern, path);
+    }
+    // Pages that have a mapped rule never fall to the catch-all by accident
+    // and no rule sends anything to the agency home page.
+    assert.ok(!rules.some((r) => r.destination === `${A}/`));
   }
-  for (const path of ['/api/scan', '/api/audit', '/api/operator-audit']) {
-    assert.doesNotMatch(path, pattern, path);
-  }
-  // optimize.suedeai.ai itself carries no host redirect.
-  assert.ok(!config.redirects.some((entry) => entry.has?.some((h) => h.value === 'optimize.suedeai.ai')));
+  // optimize keeps robots.txt so crawlers can follow the 301s.
+  const optimizeCatchAll = config.redirects.filter((e) => e.has?.[0]?.value === 'optimize.suedeai.ai').at(-1);
+  const optimizePattern = new RegExp(`^/(${optimizeCatchAll.source.slice('/:path('.length, -1)})$`);
+  assert.doesNotMatch('/robots.txt', optimizePattern);
+  // The only hostless rule is the legacy .html fold, after every host rule, so it never preempts the map.
+  const hostless = config.redirects.filter((entry) => !entry.has);
+  assert.deepEqual(hostless.map((e) => e.source), ['/ai-instructions.html']);
+  assert.equal(config.redirects.at(-1), hostless[0]);
 });
