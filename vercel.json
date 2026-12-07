@@ -4,25 +4,575 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "suede-scan-lemon.vercel.app" }],
-      "destination": "https://optimize.suedeai.ai/",
-      "permanent": true
-    },
-    {
-      "source": "/:path((?!api/).*)",
-      "has": [{ "type": "host", "value": "suede-scan-lemon.vercel.app" }],
-      "destination": "https://optimize.suedeai.ai/:path",
-      "permanent": true
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
     },
     {
       "source": "/audit",
-      "destination": "/",
-      "permanent": true
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
     },
     {
       "source": "/audit/",
-      "destination": "/",
-      "permanent": true
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
+    },
+    {
+      "source": "/report/:domain",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/report/:domain",
+      "statusCode": 301
+    },
+    {
+      "source": "/method",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/method",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/page-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/page-access",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/crawler-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/crawler-access",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/discovery-files",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/discovery-files",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/structured-data",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/structured-data",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/metadata",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/metadata",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/content-structure",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/content-structure",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/retrieval-chunks",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/retrieval-chunks",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/what-an-ai-readiness-score-measures",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/five-website-fixes-west-palm-beach-jupiter",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/five-website-fixes-west-palm-beach-jupiter",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/manifest-palm-beach-county-ai-deployment-ranking",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/manifest-palm-beach-county-ai-deployment-ranking",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/readiness-report-fixes-palm-beach-gardens-dental-law",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/readiness-report-fixes-palm-beach-gardens-dental-law",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/structured-data-answer-engines-use-vs-ignore",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/structured-data-answer-engines-use-vs-ignore",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-instructions",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/ai-instructions",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-instructions.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/ai-instructions",
+      "statusCode": 301
+    },
+    {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
+    },
+    {
+      "source": "/audit",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
+    },
+    {
+      "source": "/audit/",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
+    },
+    {
+      "source": "/report/:domain",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/report/:domain",
+      "statusCode": 301
+    },
+    {
+      "source": "/method",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/method",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/page-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/page-access",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/crawler-access",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/crawler-access",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/discovery-files",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/discovery-files",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/structured-data",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/structured-data",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/metadata",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/metadata",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/content-structure",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/content-structure",
+      "statusCode": 301
+    },
+    {
+      "source": "/checks/retrieval-chunks",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/checks/retrieval-chunks",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/what-an-ai-readiness-score-measures",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/five-website-fixes-west-palm-beach-jupiter",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/five-website-fixes-west-palm-beach-jupiter",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/manifest-palm-beach-county-ai-deployment-ranking",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/manifest-palm-beach-county-ai-deployment-ranking",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/readiness-report-fixes-palm-beach-gardens-dental-law",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/readiness-report-fixes-palm-beach-gardens-dental-law",
+      "statusCode": 301
+    },
+    {
+      "source": "/notes/structured-data-answer-engines-use-vs-ignore",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/field-notes/structured-data-answer-engines-use-vs-ignore",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-instructions",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/ai-instructions",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-instructions.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit/ai-instructions",
+      "statusCode": 301
+    },
+    {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!api(?:/|$)|robots\\.txt$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "optimize.suedeai.ai"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!api(?:/|$)).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "suede-scan-lemon.vercel.app"
+        }
+      ],
+      "destination": "https://suedeai.agency/audit",
+      "statusCode": 301
     },
     {
       "source": "/ai-instructions.html",
