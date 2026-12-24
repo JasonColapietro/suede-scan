@@ -119,7 +119,7 @@ Q: How many free audits can I run?
 One free audit per browser, on a public website. No account is created. You confirm a working email with a 6-digit code and the report unlocks on screen.
 
 Q: Why do you ask for my email?
-The report unlocks with a one-time code sent to your address, which proves the email is real. We use it to send that code and to know who ran the audit. It is not stored in a database, added to a mailing list, or shared.
+The report unlocks with a one-time code sent to your address, which proves the email is real. We use it to send that code and to know who ran the audit. It is kept in our own CRM so we can follow up. We never add it to a mailing list or share it.
 
 Q: What happens after I get my results?
 The report shows a weighted readiness score, a prioritized repair list, and a full findings ledger. Suede SEO can package the repairs as implementation-ready fixes or ship the edits with before-and-after evidence.
@@ -858,7 +858,7 @@ A cookie named `suede_audit_used` records that this browser has already used its
 
 ### Your email address
 
-The free audit asks for an email address and confirms it with a one-time code before the report unlocks. Your address is used for two things: delivering that code, and notifying us that you ran an audit so we can follow up. Both are emails delivered by [Resend](https://resend.com), our transactional email provider, under its own terms. The address is not written to a database, not added to an automated mailing list, and not shared or sold. The notification in our inbox is the only record.
+The free audit asks for an email address and confirms it with a one-time code before the report unlocks. Your address is used for two things: delivering that code, and notifying us that you ran an audit so we can follow up. Both emails are delivered by [Resend](https://resend.com), our transactional email provider, under its own terms. We also file your address, website and audit score in Suede Agent Studio, our own CRM. Your address is not added to an automated mailing list, and not shared or sold.
 
 ### Third parties
 
